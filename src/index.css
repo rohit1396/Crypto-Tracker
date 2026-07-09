@@ -108,6 +108,7 @@ body {
   display: flex;
   align-items: center;
   gap: 1rem;
+  flex-wrap: wrap;
 }
 
 .filter-group label {
@@ -116,25 +117,50 @@ body {
 }
 
 .filter-group select {
-  padding: 0.75rem 1.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.05);
-  color: #fff;
+  min-width: 200px;
+  padding: 0.8rem 2.5rem 0.8rem 1rem;
+  border: 1px solid rgba(173, 216, 230, 0.28);
+  border-radius: 12px;
+  background-color: rgba(10, 14, 20, 0.96);
+  color: #f4f7fb;
   font-size: 0.95rem;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(14px);
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  background-image: linear-gradient(45deg, transparent 50%, #add8e6 50%),
+    linear-gradient(135deg, #add8e6 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
 }
 
 .filter-group select:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background-color: rgba(15, 20, 28, 0.98);
+  border-color: rgba(173, 216, 230, 0.45);
 }
 
 .filter-group select:focus {
   outline: none;
   border-color: #add8e6;
-  box-shadow: 0 0 0 3px rgba(173, 216, 230, 0.2);
+  box-shadow: 0 0 0 3px rgba(173, 216, 230, 0.2), 0 10px 30px rgba(0, 0, 0, 0.28);
+  background-color: rgba(15, 20, 28, 0.98);
+}
+
+.filter-group select option {
+  background-color: #0b1118;
+  color: #f4f7fb;
+}
+
+.filter-group select option:checked,
+.filter-group select option:hover,
+.filter-group select option:focus {
+  background-color: #add8e6;
+  color: #010203;
 }
 
 .view-toggle {
